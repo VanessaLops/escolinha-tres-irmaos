@@ -1,0 +1,139 @@
+:root {
+  --marinho: #0a2350;
+  --marinho-fundo: #06173a;
+  --vermelho: #b0101c;
+  --ouro: #e9b23a;
+  --preto: #000;
+  --branco: #fff;
+  --ponta: clamp(2.5rem, 9vw, 8rem);
+  font-family: 'Saira Variable', system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--preto);
+  background: var(--marinho);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+img, svg { display: block; max-width: 100%; }
+ul { list-style: none; padding: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--vermelho); outline-offset: 3px; }
+.treino :focus-visible, .visita :focus-visible, footer :focus-visible, .topo :focus-visible { outline-color: var(--ouro); }
+
+h1, h2, h3, .marca, .turma-nome {
+  font-style: italic;
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+h1 { font-size: clamp(2.4rem, 5.4vw, 4.6rem); letter-spacing: -0.02em; }
+h2 { font-size: clamp(1.8rem, 3.8vw, 3.1rem); letter-spacing: -0.015em; max-width: 20ch; }
+h3 { font-size: 1.35rem; }
+
+.miolo { width: min(72rem, 100% - 2.5rem); margin-inline: auto; }
+.intro { max-width: 46ch; margin-top: 1rem; font-size: 1.125rem; }
+
+.botao {
+  display: inline-block;
+  padding: 0.95rem 1.9rem;
+  border: 0;
+  background: var(--vermelho);
+  color: var(--branco);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  clip-path: polygon(0.8rem 0, 100% 0, calc(100% - 0.8rem) 100%, 0 100%);
+}
+.botao:hover { background: #8d0a14; }
+.botao:focus-visible { outline-offset: -5px; outline-color: var(--branco); }
+
+.topo {
+  position: sticky; top: 0; z-index: 2;
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 0.5rem max(1.25rem, (100% - 72rem) / 2);
+  background: var(--preto); color: var(--branco);
+}
+.topo .marca { font-size: 1.05rem; text-decoration: none; white-space: nowrap; }
+.topo nav { display: flex; gap: clamp(0.75rem, 3vw, 2rem); }
+.topo nav a { padding-block: 0.6rem; text-decoration: none; font-weight: 500; }
+.topo nav a:hover { color: var(--ouro); }
+
+/* O hero termina em ponta, como a base do escudo, com as listras do clube. */
+.hero {
+  background: linear-gradient(90deg, var(--vermelho) 50%, var(--marinho-fundo) 50%);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--ponta)), 50% 100%, 0 calc(100% - var(--ponta)));
+  padding-bottom: 1.6rem;
+}
+.hero-branco {
+  display: grid; grid-template-columns: 1fr 1.05fr; align-items: center; gap: 2rem;
+  padding: 1.5rem max(1.25rem, (100% - 72rem) / 2) calc(var(--ponta) + 1rem);
+  background: var(--branco);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--ponta)), 50% 100%, 0 calc(100% - var(--ponta)));
+}
+.hero-branco img { order: 2; width: 100%; height: auto; max-height: 82vh; object-fit: contain; }
+.hero-texto p { margin: 1.25rem 0 1.75rem; font-size: 1.25rem; max-width: 32ch; }
+
+.treino { background: var(--marinho); color: var(--branco); padding-block: 5rem 6rem; }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 3rem; }
+.trio li { padding-inline: 0.5rem; }
+.trio h3 { margin-top: 1.5rem; font-size: 1.7rem; color: var(--ouro); }
+.trio p { margin-top: 0.5rem; max-width: 30ch; }
+/* Ombro com ombro, como no escudo. */
+.camisa { width: calc(100% + 1rem); max-width: none; margin-inline: -0.5rem; }
+.camisa-base { fill: var(--preto); }
+.camisa-lado { fill: var(--vermelho); }
+.camisa-friso { fill: none; stroke: var(--ouro); stroke-width: 6; }
+.camisa text { fill: var(--branco); font-size: 150px; font-weight: 800; font-stretch: 75%; }
+
+.turmas { background: var(--branco); padding-block: 5rem; }
+.idades { border: 0; padding: 0; margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.idades legend { padding: 0; margin-bottom: 0.75rem; font-size: 1.125rem; }
+.idades label { position: relative; cursor: pointer; }
+.idades input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.idades span {
+  display: grid; place-items: center; width: 3.6rem; height: 3.6rem;
+  border: 2px solid var(--marinho); color: var(--marinho);
+  font-size: 1.5rem; font-weight: 700; font-stretch: 85%;
+}
+.idades label:hover span { background: #e6ebf5; }
+.idades input:checked + span { background: var(--marinho); color: var(--branco); }
+.idades input:focus-visible + span { outline: 3px solid var(--vermelho); outline-offset: 2px; }
+.resultado {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 1.5rem 3rem;
+  margin-top: 2.5rem; padding-top: 2rem; border-top: 4px solid var(--ouro);
+}
+.turma-nome { font-size: clamp(3.2rem, 9vw, 6.5rem); color: var(--vermelho); min-width: 4.3em; }
+.turma-foco { font-size: 1.25rem; font-weight: 600; max-width: 38ch; margin-bottom: 0.5rem; }
+
+.visita { background: var(--vermelho); color: var(--branco); padding-block: 5rem; }
+.visita-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem 5rem; align-items: start; }
+.visita h3 { margin-top: 2.5rem; }
+.levar { margin-top: 0.75rem; }
+.levar li { padding-block: 0.55rem; border-bottom: 1px solid rgb(255 255 255 / 0.35); }
+form { display: grid; gap: 1.1rem; justify-items: start; }
+form label { display: grid; gap: 0.35rem; width: 100%; font-weight: 600; }
+form input, form select {
+  width: 100%; min-height: 3.1rem; padding: 0.6rem 0.8rem;
+  border: 0; border-radius: 0; background: var(--branco); color: var(--preto); font: inherit; font-weight: 400;
+}
+.visita .botao { background: var(--preto); }
+.visita .botao:not(:disabled):hover { background: var(--marinho-fundo); }
+.visita .botao:disabled { cursor: not-allowed; }
+
+footer { background: var(--preto); color: var(--branco); padding-block: 2.5rem; }
+footer .miolo { display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; align-items: baseline; }
+footer .marca { flex-basis: 100%; font-size: 1.35rem; margin-bottom: 0.5rem; }
+
+@media (max-width: 48rem) {
+  .hero-branco { grid-template-columns: 1fr; gap: 0.75rem; padding-top: 0.5rem; }
+  .hero-branco img { order: 0; max-height: 54vh; }
+  .treino, .turmas, .visita { padding-block: 3.5rem; }
+  .trio { grid-template-columns: 1fr; gap: 1.75rem; }
+  .trio li { display: grid; grid-template-columns: 7.5rem 1fr; column-gap: 1.25rem; padding: 0; }
+  .camisa { width: 100%; margin: 0; grid-row: span 2; }
+  .trio h3 { align-self: end; margin: 0; font-size: 1.45rem; }
+  .resultado, .visita-grade { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

@@ -1,0 +1,40 @@
+name: Deploy no Firebase Hosting
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: firebase
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CONTA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+        env: { CONTA: '' }
+      - run: npm run build
+        env: { CONTA: '' }
+      - name: Publicar
+        run: |
+          if [ -z "$CONTA" ]; then
+            echo "::warning::Cadastre o secret FIREBASE_SERVICE_ACCOUNT para publicar o site."
+            exit 0
+          fi
+          PROJETO=$(jq -r .project_id <<< "$CONTA")
+          # O deploy substitui o site inteiro do projeto: nunca usar o projeto do EscolinhaPro.
+          if [[ "$PROJETO" == escolinhapro* ]]; then
+            echo "::error::Essa chave é do EscolinhaPro. Use a de um projeto próprio do Três Irmãos."
+            exit 1
+          fi
+          export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/conta.json"
+          printf '%s' "$CONTA" > "$GOOGLE_APPLICATION_CREDENTIALS"
+          trap 'rm -f "$GOOGLE_APPLICATION_CREDENTIALS"' EXIT
+          npx --yes firebase-tools@16.0.1 deploy --only hosting --project "$PROJETO" --non-interactive

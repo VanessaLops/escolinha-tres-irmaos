@@ -17,4 +17,4 @@ Edite `src/clube.ts`:
 
 ## Deploy
 
-Importe o repositório em vercel.com/new. Cada push na `main` publica o site.
+Cada push na `main` publica no Firebase Hosting, usando o secret `FIREBASE_SERVICE_ACCOUNT` (JSON da conta de serviço de um projeto Firebase próprio do Três Irmãos).

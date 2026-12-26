@@ -17,4 +17,6 @@ Edite `src/clube.ts`:
 
 ## Deploy
 
-Cada push na `main` publica no Firebase Hosting, usando o secret `FIREBASE_SERVICE_ACCOUNT` (JSON da conta de serviço de um projeto Firebase próprio do Três Irmãos).
+GitHub Pages: em **Settings > Pages > Source**, escolha **GitHub Actions**.
+
+Firebase: cada push na `main` publica no Firebase Hosting, usando o secret `FIREBASE_SERVICE_ACCOUNT` (JSON da conta de serviço de um projeto Firebase próprio do Três Irmãos).

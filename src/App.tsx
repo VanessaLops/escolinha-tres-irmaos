@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useRef, useState } from 'react'
 import escudo from './assets/escudo.webp'
 import { camisas, clube, levar, turmas } from './clube'
 
@@ -19,16 +19,14 @@ function Camisa({ numero }: { numero: number }) {
 }
 
 export default function App() {
+  const formulario = useRef<HTMLFormElement>(null)
   const [idade, setIdade] = useState(9)
   const [responsavel, setResponsavel] = useState('')
   const [aluno, setAluno] = useState('')
   const turma = turmas.find((t) => idade >= t.idadeMin && idade <= t.idadeMax)!
 
-  function enviar(e: FormEvent) {
-    e.preventDefault()
-    const texto = `Olá! Sou ${responsavel.trim()} e quero agendar uma visita para ${aluno.trim()}, ${idade} anos (${turma.nome}).`
-    window.open(`https://wa.me/${clube.whatsapp}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener')
-  }
+  const texto = `Olá! Sou ${responsavel.trim()} e quero agendar uma visita para ${aluno.trim()}, ${idade} anos (${turma.nome}).`
+  const linkVisita = `https://wa.me/${clube.whatsapp}?text=${encodeURIComponent(texto)}`
 
   return (
     <>
@@ -101,7 +99,7 @@ export default function App() {
                 {levar.map((l) => <li key={l}>{l}</li>)}
               </ul>
             </div>
-            <form onSubmit={enviar}>
+            <form ref={formulario} onSubmit={(e) => e.preventDefault()}>
               <label>
                 Seu nome
                 <input required autoComplete="name" value={responsavel} onChange={(e) => setResponsavel(e.target.value)} />
@@ -116,8 +114,19 @@ export default function App() {
                   {idades.map((i) => <option key={i} value={i}>{i} anos</option>)}
                 </select>
               </label>
-              <button className="botao" disabled={!clube.whatsapp}>Abrir no WhatsApp</button>
-              {!clube.whatsapp && <p className="aviso">O número de WhatsApp do clube será divulgado em breve.</p>}
+              {clube.whatsapp ? (
+                <a
+                  className="botao"
+                  href={linkVisita}
+                  target="_blank"
+                  rel="noopener"
+                  onClick={(e) => { if (!formulario.current?.reportValidity()) e.preventDefault() }}
+                >
+                  Abrir no WhatsApp
+                </a>
+              ) : (
+                <p>O número de WhatsApp do clube será divulgado em breve.</p>
+              )}
             </form>
           </div>
         </section>

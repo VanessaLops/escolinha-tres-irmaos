@@ -119,8 +119,7 @@ form input, form select {
   border: 0; border-radius: 0; background: var(--branco); color: var(--preto); font: inherit; font-weight: 400;
 }
 .visita .botao { background: var(--preto); }
-.visita .botao:not(:disabled):hover { background: var(--marinho-fundo); }
-.visita .botao:disabled { cursor: not-allowed; }
+.visita .botao:hover { background: var(--marinho-fundo); }
 
 footer { background: var(--preto); color: var(--branco); padding-block: 2.5rem; }
 footer .miolo { display: flex; flex-wrap: wrap; gap: 0.5rem 2.5rem; align-items: baseline; }
